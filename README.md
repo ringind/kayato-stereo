@@ -3,7 +3,7 @@
 **English** · [Deutsch](README.de.md)
 
 A hi-fi stack for the Mac: turntable, equalizer, tuner, CD player, cassette deck, practice player, network player and
-amplifier, drawn like real units and connected like real units. A native macOS app. Version 1.1.1.
+amplifier, drawn like real units and connected like real units. A native macOS app. Version 1.1.2.
 
 **A treat for everybody who misses vinyl: put on not just any copy of an album, but [your own pressing](#put-on-your-pressing), with its
 sleeve, its labels and its sides. And [in its colour, too](#coloured-vinyl-and-picture-discs).**
@@ -234,10 +234,10 @@ after a restart; nothing starts by itself.
 
 You need a Mac with Apple silicon and macOS 15 or later.
 
-1. Download `KAYATO-Blood-1.1.1.dmg` from [Releases](../../releases), open it and drag **KAYATO Blood** onto **Applications**.
-2. The app is signed ad hoc and **not notarised by Apple**. On the first start macOS says that it cannot check the app.
-   Choose **Done**, open **System Settings → Privacy & Security**, click **Open Anyway** next to the message about
-   KAYATO Blood and confirm. This is needed once per version.
+1. Download `KAYATO-Blood-1.1.2.dmg` from [Releases](../../releases), open it and drag **KAYATO Blood** onto **Applications**.
+2. The app is signed and **notarised by Apple**. On the first start macOS asks whether you want to open an app from the
+   internet: choose **Open**.
+3. Coming from 1.1.1 or older? Those were signed differently, so macOS asks for the permissions once more.
 
 If you would rather not trust a file from the net, [build the app yourself](#developing).
 
@@ -320,7 +320,7 @@ to the moment of each screen refresh, so that arm, platter and cover move evenly
 | `app/host/mac` | the thin layer in Objective-C for what Blood cannot reach: sound output and input, decoding, HTTPS, keychain, windows, Metal |
 | `app/host/linux` | stand-ins, so that tests and pictures run on Linux |
 | `tools` | app bundle and disk image, font generator, checks of shader, graphics card and the line to Home Assistant |
-| `.github/workflows` | builds and tests on a Mac at GitHub, and adds the disk image to a published release |
+| `.github/workflows` | builds and tests on a Mac at GitHub, has Apple notarise the app, and adds the disk image to a published release |
 
 ## Error handling
 
@@ -402,7 +402,8 @@ open "build/KAYATO Blood.app"
 ```
 
 `tools/bundle.sh` makes the app with the identifier `local.kayato.stereo.blood`, to which macOS ties the permissions;
-so start the app, not the bare program. `tools/bundle.sh release` signs it ad hoc and makes the disk image.
+so start the app, not the bare program. `tools/bundle.sh release` makes the disk image, signed ad hoc.
+At GitHub the releases are signed with a Developer ID and notarised by Apple (`.github/workflows/release.yml`).
 
 Pictures without a screen: `KAYATO_TALL=1 KAYATO_ASSETS=$PWD/app/assets build/kayato --headless-render out.png --frames 30`.
 `KAYATO_TALL=1` leaves out the kept settings; `KAYATO_ZOOM`, `KAYATO_LANG`, `KAYATO_MENU` and `KAYATO_SHOW` choose what is seen.
