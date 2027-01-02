@@ -60,10 +60,10 @@ if [ -z "$release" ]; then id=$(security find-identity -v -p codesigning | awk '
   if grep -aqF "$HOME" "$app/Contents/MacOS/kayato"; then echo "the program contains the path $HOME" >&2; exit 1; fi
 fi
 codesign --force ${stamp:+--timestamp} --options runtime --entitlements "$work/ent.plist" --sign "${id:--}" "$app"
-codesign --verify --strict "$app" && echo "$app (signature: ${id:+$kind}${id:-ad hoc})" | sed 's/[0-9A-F]\{40\}//'
+codesign --verify --strict "$app" && echo "$app (signature: $([ -n "$id" ] && echo "$kind" || echo "ad hoc"))"
 if [ -n "$release" ]; then
   mkdir "$work/image"; cp -R "$app" "$work/image/"; ln -s /Applications "$work/image/Applications"
   hdiutil create -quiet -ov -volname "KAYATO Blood $version" -srcfolder "$work/image" -format UDZO "build/release/KAYATO-Blood-$version.dmg"
-  if [ -n "$stamp" ]; then codesign --force --timestamp --sign "$id" "build/release/KAYATO-Blood-$version.dmg"; fi
+  if [ -n "$stamp" ]; then codesign --force --timestamp --identifier local.kayato.stereo.blood.image --sign "$id" "build/release/KAYATO-Blood-$version.dmg"; fi
   shasum -a 256 "build/release/KAYATO-Blood-$version.dmg"
 fi

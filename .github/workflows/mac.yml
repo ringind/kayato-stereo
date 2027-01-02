@@ -21,42 +21,61 @@ jobs:
       - name: What is here
         run: sw_vers; uname -m; xcodebuild -version; clang --version | head -1; blood -V; system_profiler SPDisplaysDataType | head -30
       - run: blood pkg fetch
+      - run: blood test app
       - run: blood build kayato.main -o build/kayato --release
-      - name: A made-up certificate
-        run: |
-          export KAYATO_ID_DIR="$RUNNER_TEMP/id"
-          bash tools/certificate.sh request
-          printf '[req]\ndistinguished_name=d\nx509_extensions=e\nprompt=no\n[d]\nCN=Developer ID Application: Trial (ABCDE12345)\n[e]\nkeyUsage=critical,digitalSignature\nextendedKeyUsage=critical,codeSigning\nbasicConstraints=critical,CA:false\n' > "$RUNNER_TEMP/c.cnf"
-          openssl version
-          openssl req -x509 -new -key "$KAYATO_ID_DIR/key.pem" -config "$RUNNER_TEMP/c.cnf" -days 3 -outform DER -out "$RUNNER_TEMP/trial.cer"
-          bash tools/certificate.sh finish "$RUNNER_TEMP/trial.cer"
-          DEVELOPER_ID_P12= bash tools/keychain.sh
-          export DEVELOPER_ID_P12="$(cat "$KAYATO_ID_DIR/DEVELOPER_ID_P12.txt")" DEVELOPER_ID_PASSWORD="$(cat "$KAYATO_ID_DIR/DEVELOPER_ID_PASSWORD.txt")"
-          bash tools/keychain.sh && exit 1 || true
-          ASC_KEY=x ASC_KEY_ID=x ASC_ISSUER_ID=x bash tools/keychain.sh
-          security find-certificate -a -c "Developer ID Certification Authority" | grep '"labl"' || true
       - run: bash tools/bundle.sh release
-      - name: What was signed
+      - name: How long the graphics card works
+        continue-on-error: true
         run: |
-          codesign -dvv "build/release/KAYATO Blood.app" 2>&1; codesign -dvv build/release/*.dmg 2>&1
-          KAYATO_KEEP="$RUNNER_TEMP/keep" "build/release/KAYATO Blood.app/Contents/MacOS/kayato" & pid=$!
-          sleep 12; kill -0 $pid && echo "the app stays"; kill $pid; wait $pid || true
-      - name: Apple with a made-up key
+          mkdir -p shots stage
+          KAYATO_ASSETS="$PWD/app/assets" KAYATO_STAGE="$PWD/stage" build/kayato
+          clang -O2 -fobjc-arc -framework AppKit -framework Metal -framework QuartzCore -o build/stage_bench tools/stage_bench.m
+          build/stage_bench stage app/assets/turntable.metal | tee shots/bench.txt
+      - name: How it talks to Home Assistant
         run: |
-          openssl ecparam -name prime256v1 -genkey -noout | openssl pkcs8 -topk8 -nocrypt > "$RUNNER_TEMP/k.p8"
-          ASC_KEY="$(cat "$RUNNER_TEMP/k.p8")" ASC_KEY_ID=ABCDE12345 ASC_ISSUER_ID=00000000-0000-0000-0000-000000000000 bash tools/notarize.sh build/release/*.dmg && exit 1 || echo "refused, as it should be"
-          xcrun notarytool submit --help | grep -A2 -i "timeout\|output-format" | head; xcrun notarytool wait --help | grep -i -A2 timeout
-      - name: Apple's answers, acted
+          python3 tools/home_check.py 8199 & server=$!
+          clang -O1 -std=c23 -fobjc-arc -Iapp/host $(for f in AVFoundation AppKit AudioToolbox CoreAudio CoreFoundation CoreText Metal QuartzCore Security UniformTypeIdentifiers WebKit; do echo "-framework $f"; done) -o build/home_check tools/home_check.m $(ls app/host/mac/*.m | grep -v kayato_setup.m)
+          build/home_check http://127.0.0.1:8199/under/; result=$?
+          kill $server
+          exit $result
+      - name: Look at it
         run: |
-          mkdir fake; cat > fake/xcrun <<'F'
-          #!/bin/bash
-          case "$1 $2" in
-            "notarytool submit") echo '<?xml version="1.0"?><plist version="1.0"><dict><key>id</key><string>abc</string></dict></plist>' ;;
-            "notarytool info") echo "<?xml version=\"1.0\"?><plist version=\"1.0\"><dict><key>status</key><string>$STATE</string></dict></plist>" ;;
-            "notarytool wait") [ "$STATE" = Accepted ] ;;
-            *) echo "called: $1 $2" ;;
-          esac
-          F
-          printf '#!/bin/bash\necho spctl' > fake/spctl; chmod +x fake/*; export PATH="$PWD/fake:$PATH" ASC_KEY=x ASC_KEY_ID=x ASC_ISSUER_ID=x
-          set +e
-          for s in Accepted "In Progress" Invalid; do STATE="$s" bash tools/notarize.sh some.dmg; echo "== $s ends with $?"; done || true
+          mkdir -p shots
+          app="$PWD/build/release/KAYATO Blood.app/Contents/MacOS/kayato"
+          failed=0
+          # name, seconds, then what the app shall show
+          look() {
+            name=$1; secs=$2; shift 2
+            env KAYATO_KEEP="$RUNNER_TEMP/keep-$name" KAYATO_LANG=de KAYATO_WATCH=1 "$@" "$app" > "shots/$name.log" 2>&1 &
+            pid=$!
+            sleep "$secs"; screencapture -x "shots/$name-1.png" || true
+            sleep 3; screencapture -x "shots/$name-2.png" || true
+            if kill -0 $pid 2>/dev/null; then kill $pid; else echo "::error::$name ended by itself"; tail -20 "shots/$name.log"; failed=1; fi
+            wait $pid 2>/dev/null || true
+          }
+          look stack 15 KAYATO_SHOW=open
+          python3 tools/own_files.py "$RUNNER_TEMP/album" mp3 9 200
+          look own 20 KAYATO_FILES="$RUNNER_TEMP/album"
+          look own-cd 20 KAYATO_FILES="$RUNNER_TEMP/album" KAYATO_INTO=cd
+          look covers 15 KAYATO_MENU=shelf KAYATO_VIEW=0,0,0
+          look house 12 KAYATO_MENU=shelf KAYATO_VIEW=0,1,0,0,40,1
+          look carousel 12 KAYATO_MENU=shelf KAYATO_VIEW=1,2,0
+          look flow 12 KAYATO_MENU=shelf KAYATO_VIEW=2,3,0
+          look keys 3 KAYATO_SHOW=open KAYATO_MENU=whole KAYATO_VIEW=2,5,2
+          look right-gold 25 KAYATO_SHOW=open KAYATO_MENU=whole KAYATO_VIEW=2,5,1
+          look random-walnut 15 KAYATO_SHOW=open KAYATO_MENU=whole KAYATO_VIEW=3,12,3
+          look hand-plain 15 KAYATO_SHOW=shut KAYATO_MENU=whole KAYATO_VIEW=0,5,0
+          exit $failed
+      - name: Small pictures and what the app said, for the log
+        if: always()
+        run: |
+          for f in shots/*.png; do sips -s format jpeg -s formatOptions 60 -Z 1100 "$f" --out small.jpg >/dev/null; echo "PICTURE $(basename "$f" .png) $(base64 -i small.jpg | tr -d '\n')"; done
+          for f in shots/*.log; do echo "== $f"; head -c 4000 "$f"; done
+      - name: Crash reports
+        if: failure()
+        run: cp ~/Library/Logs/DiagnosticReports/kayato* shots/ 2>/dev/null || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: shots, path: shots, retention-days: 14 }
+      - uses: actions/upload-artifact@v4
+        with: { name: KAYATO-Blood, path: "build/release/*.dmg", retention-days: 14, if-no-files-found: error }
