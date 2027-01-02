@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.1 – unreleased
+
+- **COVERS** shows the pictures of your own files, too. In 1.1.0 they stood there as plain sleeves with their names
+
 ## 1.1.0 – 2027-01-02
 
 - **COVERS** opens a window with all sleeves: what was played lately (up to 80), the favorites, and **My records**, the vinyl and CDs of your own Discogs collection. That needs a Discogs key and the switch **Show my collection under COVERS** (⚙ → **Covers**). The list is only read, anew every five hours, and not stored

@@ -147,7 +147,7 @@ pub struct Settings {
 }
 
 /// This version, as the settings show it. The same stands in package.blood; tools/bundle.sh compares them.
-pub const VERSION: str = "1.1.0"
+pub const VERSION: str = "1.1.1"
 /// Where the source and the versions are on GitHub.
 pub const REPO: str = "Nachklang-io/kayato-stereo"
 

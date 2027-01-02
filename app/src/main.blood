@@ -432,34 +432,6 @@ pub fn main() -> u8 {
             for _ in 0..40 { s.deck.step(0.033); if std.sys.Env.var("KAYATO_DISC").is_none() { s.cd.step(0.033) } }
             if show == "open" { for _ in 0..300 { s.tt.step(0.033) } }
         }
-        // only for the pictures of the README
-        if std.sys.Env.var("KAYATO_LIST") is .Some(l) { s.set.shelf.list = l.clone(); s.set.records = false }
-        let art_on = !(std.sys.Env.var("KAYATO_ART") ?? "").is_empty()
-        if art_on && std.sys.Env.var("KAYATO_ART") is .Some(art) {
-            let lines = std.text.from_utf8_lossy((std.sys.Fs.read("${art}/list.txt") catch { _ => [] }).view_of())
-            let n: u64 = 0
-            s.wall = []
-            for l in lines.split("\n") {
-                let c: Vec<str> = []
-                for x in l.split("|") { c.push("${x}") }
-                if c.len() < 5 { continue }
-                let (pic, year) = ("${art}/${c[4]}", std.num.parse_u64(c[2]) catch { _ => 0 })
-                if n < s.shelf.records.len() { let r = s.shelf.records[n].clone(); r.name = c[0].clone(); r.artist = c[1].clone(); r.year = year; r.note = c[3].clone(); r.pic = pic.clone(); s.shelf.records[n] = move r }
-                if n < s.shelf.albums.len() { let r = s.shelf.albums[n].clone(); r.name = c[0].clone(); r.artist = c[1].clone(); r.year = year; r.pages = [pic.clone()]; s.shelf.albums[n] = move r }
-                if n < 9 { s.wall.push(wall.Sleeve { name: c[0].clone(), artist: c[1].clone(), cover: pic.clone(), kind: "files", files: [pic.clone()], ..wall.Sleeve.new(if n == 2 || n == 5 { .Disc } else if n == 3 { .Tape } else { .Album }) }) }
-                n += 1
-            }
-            s.shelf.records_rev += 1; s.tt.print = false
-            s.shelf_renew()
-            s.shelf.front = std.num.parse_u64(std.sys.Env.var("KAYATO_AT") ?? "0") catch { _ => 0 }
-            let w = s.wall[std.num.parse_u64(std.sys.Env.var("KAYATO_ON") ?? "0") catch { _ => 0 }].clone()
-            if s.tt.disc is .Some(d) {
-                let r = d.clone(); r.name = w.name.clone(); r.artist = w.artist.clone(); r.cover = w.cover.clone(); r.key = w.key(); s.tt.disc = .Some(move r)
-                if std.sys.Env.var("KAYATO_DYE") is .Some(y) { s.set.covers = [setup.Pick { key: w.key(), dye: y.clone() }] }
-            }
-            s.paints.moved = true
-            s.want_sleeves()
-        }
         s.model.prints = prints(dir)
         let studio = std.sync.Shared.new_mutex(sound.Studio.new())
         let player = std.sys.Thread.spawn(studio.share(), std.sys.Thread.Options { name: .Some("sound") }, { move st => sound.play(st); std.sync.Shared.release_mutex(move st) })
@@ -581,8 +553,8 @@ pub fn main() -> u8 {
             } else { put = false }
             if only_shelf { s.set.shelf.list = shown_list.clone() } // the click that a run without a screen makes lands on another list
             s.shelf.time = std.sys.Clock.wall().ns / 1000000000
-            if !art_on { std.sync.Shared.with_mutex(stock) { mut d => s.shelf_stock(mut d) } }
-            if !only_shelf && !art_on { std.sync.Shared.with_mutex(records) { mut d => s.shelf_house(mut d) } }
+            std.sync.Shared.with_mutex(stock) { mut d => s.shelf_stock(mut d) }
+            if !only_shelf { std.sync.Shared.with_mutex(records) { mut d => s.shelf_house(mut d) } }
             std.sync.Shared.with_mutex(shots) { mut d =>
                 s.shelf_show(mut d)
                 // no picture on the screen needs no original either

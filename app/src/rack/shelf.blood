@@ -171,10 +171,10 @@ priv fn Rack.shelf_sort(mut s: Rack, front: u64) {
 /// The number of the sleeve in front, or 0.
 priv fn Rack.shelf_key(s: Rack) -> u64 { if s.shelf.front < s.shelf.row.len() { s.shelf.items[s.shelf.row[s.shelf.front]].key } else { 0 } }
 /// Builds the list again when something in it has changed.
-pub fn Rack.shelf_renew(mut s: Rack) {
+priv fn Rack.shelf_renew(mut s: Rack) {
     let list = s.shelf_list()
     let mark = "${list}"
-    if list == 0 { for x in s.wall { mark.push("|${x.key()}|"); let p = s.pages_of(x); if !p.is_empty() { mark.push(p[0]) } }; mark.push("|${s.set.past.len()}|${s.sharing.times_rev}") } else if list == 1 { mark.push("|${s.set.favorites_by}"); for f in s.set.favorites { mark.push("|${f.id}${if f.cover.is_empty() { "" } else { "+" }}") } } else if list == 3 { mark.push("|${s.shelf.albums_rev}"); if !s.shelf.albums.is_empty() { mark.push(s.shelf.albums[0].name) } } else { mark.push("|${s.shelf.records_rev}") }
+    if list == 0 { for x in s.wall { mark.push("|${x.key()}|"); let p = s.pages_of(x); if !p.is_empty() { mark.push(p[0]) } }; mark.push("|${s.set.past.len()}|${s.sharing.times_rev}") } else if list == 1 { mark.push("|${s.set.favorites_by}"); for f in s.set.favorites { mark.push("|${f.id}${if f.cover.is_empty() { "" } else { "+" }}") } } else if list == 3 { mark.push("|${s.shelf.albums_rev}") } else { mark.push("|${s.shelf.records_rev}") }
     let by = "${s.set.shelf.order}|${s.shelf.words.value}"
     let key = s.shelf_key()
     if mark != s.shelf.made_of {
