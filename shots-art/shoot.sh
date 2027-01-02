@@ -30,4 +30,6 @@ look v-black 12 1 alone KAYATO_SHOW=open KAYATO_ON=4
 ./screen mode 1600
 look stack 14 1 screen KAYATO_SHOW=open KAYATO_ZOOM=0.41 KAYATO_DYE="Red With Black Splatter"
 look stack-b 12 1 screen KAYATO_SHOW=open KAYATO_ZOOM=0.36 KAYATO_DYE="Translucent Red" KAYATO_ON=7
+python3 tools/own_files.py "$RUNNER_TEMP/album" mp3 9 200
+look own 22 1 window KAYATO_ART= KAYATO_FILES="$RUNNER_TEMP/album" KAYATO_MENU=shelf KAYATO_VIEW=0,1,0,0,0 KAYATO_LIST=played
 exit 0
