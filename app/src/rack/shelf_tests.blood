@@ -189,3 +189,10 @@ test "up and down go through the versions of the same picture, left and right to
     s.touch_wall(6, 0)
     assert s.faces().is_empty() && s.page_words().is_empty()
 }
+
+test "pictures in the window come from the archives and from somebody's own files" {
+    assert is_seen_at("https://i.discogs.com/a.jpg")
+    assert is_seen_at("/Users/me/Music/Album/01.mp3")
+    assert !is_seen_at("")
+    assert !is_seen_at("spotify:album:1")
+}

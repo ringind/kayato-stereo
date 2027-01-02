@@ -496,6 +496,8 @@ pub fn Rack.shelf_talk(mut s: Rack, mut d: spotify.Desk) {
     for (kind, id, cover) in d.covers { for i in 0..s.set.favorites.len() { if s.set.favorites[i].id == id && s.set.favorites[i].kind == kind.word() { s.set.favorites[i].cover = cover.clone() } } }
     d.covers = []
 }
+/// Whether a picture can be fetched from there: an address, Home Assistant, or a file of somebody's own.
+pub fn is_seen_at(at: str) -> bool { at.starts_with("https://") || at.starts_with("/") || home.is_picture(at) }
 /// What the scene still needs around the front, the nearest first.
 priv fn Rack.shelf_wants(mut s: Rack) -> Vec<Shot> needs { host.Sys } {
     let out: Vec<Shot> = []
@@ -509,7 +511,7 @@ priv fn Rack.shelf_wants(mut s: Rack) -> Vec<Shot> needs { host.Sys } {
         let x = s.shelf.items[s.shelf.row[i]].clone()
         if !s.shelf.named.contains(x.key) { s.shelf.named.push(x.key); host.Sys.shelf_name(x.key, std.bytes.of_str("${x.name}\n${x.artist}").view_of()) }
         if x.pic.is_empty() && x.from == .Favorite && s.music.signed_in && !s.shelf.lost.contains(x.key) && s.music.asks.is_empty() && !s.music.busy { s.shelf.lost.push(x.key); if spotify.Kind.of(x.kind) is .Some(k) { s.music.asks.push(.Cover { kind: k, id: x.id.clone() }) } }
-        if x.pic.is_empty() || !(x.pic.starts_with("https://") || home.is_picture(x.pic)) { continue }
+        if x.pic.is_empty() || !is_seen_at(x.pic) { continue }
         let came = s.shelf.have.get(x.key) ?? -1.0
         if (came >= 0.0 && !((archive.is_discogs(x.pic) || !x.discogs.is_empty()) && now - came > PICTURE_OLD)) || s.shelf.lost.contains(x.key) { continue }
         out.push(Shot { key: x.key, at: x.pic.clone() })
@@ -594,7 +596,7 @@ pub fn shoot(table: std.sync.Shared<std.sync.Mutex<Shots>>, who: str) needs { ho
         std.sync.Shared.with_mutex(table) { mut d => quit = d.quit; if !d.wants.is_empty() { let w = d.wants.remove(0) catch { _ => return }; if !w.page { d.doing.push(w.key) }; shot = .Some(move w) } }
         if quit { return }
         let .Some(w) = move shot else { std.sys.Clock.sleep(std.time.millis(40)); continue }
-        let raw = if archive.is_address(w.at) { archive.picture(dir, w.at, who) } else if home.is_picture(w.at) { home.picture(w.at) } else { archive.quick(w.at) }
+        let raw = if w.at.starts_with("/") { tags.picture(w.at) } else if archive.is_address(w.at) { archive.picture(dir, w.at, who) } else if home.is_picture(w.at) { home.picture(w.at) } else { archive.quick(w.at) }
         if w.page { std.sync.Shared.with_mutex(table) { mut d => d.pages.push((w.key, raw.clone())) }; continue }
         if !raw.is_empty() { host.Sys.shelf_photo(w.key, raw.view_of()) }
         std.sync.Shared.with_mutex(table) { mut d => d.got.push((w.key, !raw.is_empty())); d.doing = d.doing.filter() { k => k != w.key } }
@@ -609,7 +611,7 @@ pub fn refine(table: std.sync.Shared<std.sync.Mutex<Shots>>) needs { host.Sys, s
         std.sync.Shared.with_mutex(table) { mut d => quit = d.quit; std.mem.swap(mut want, mut d.fine) }
         if quit { return }
         let .Some((number, at)) = move want else { std.sys.Clock.sleep(std.time.millis(80)); continue }
-        let raw = if home.is_picture(at) { home.picture(at) } else { archive.picture(dir, at, "o") }
+        let raw = if at.starts_with("/") { tags.picture(at) } else if home.is_picture(at) { home.picture(at) } else { archive.picture(dir, at, "o") }
         // now and then somebody has scanned into a document
         if raw.len() < 64 || (raw[0] == '%' && raw[1] == 'P') { raw = [] }
         host.Sys.page_fine(number, raw.view_of())
