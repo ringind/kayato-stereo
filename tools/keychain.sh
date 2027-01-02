@@ -6,7 +6,23 @@ set -euo pipefail
 for v in DEVELOPER_ID_PASSWORD ASC_KEY ASC_KEY_ID ASC_ISSUER_ID; do [ -n "${!v:-}" ] || { echo "::error::The secret $v is missing"; exit 1; }; done
 umask 077
 chain="$RUNNER_TEMP/sign.keychain-db"; pass=$(openssl rand -hex 24)
-printf %s "$DEVELOPER_ID_P12" | openssl base64 -d -A > "$RUNNER_TEMP/sign.p12"
+# a copied text may have got line breaks. What is wrong with it is said by its kind only, for these logs are public
+printf %s "$DEVELOPER_ID_P12" | tr -d '[:space:]' | openssl base64 -d -A > "$RUNNER_TEMP/sign.p12" 2>/dev/null || true
+wrong() { echo "::error::DEVELOPER_ID_P12 $1. It has to be the whole content of DEVELOPER_ID_P12.txt"; exit 1; }
+case "$DEVELOPER_ID_P12" in
+  *"-----BEGIN"*) wrong "is a PEM text (a key, a request or a certificate)" ;;
+  *DEVELOPER_ID_P12*|*.p12*|*.txt*) wrong "is the name of a file, not its content" ;;
+esac
+start=$(head -c 12 "$RUNNER_TEMP/sign.p12" | od -An -tx1 | tr -d " \n")
+case "$start" in
+  3082????020103*|3080020103*) ;;
+  3082????3082*) wrong "is Apple's certificate without the key (the .cer file)" ;;
+  "") wrong "is not base64 text (${#DEVELOPER_ID_P12} characters)" ;;
+  *) wrong "is something else than a certificate with its key (${#DEVELOPER_ID_P12} characters)" ;;
+esac
+size=$(($(wc -c < "$RUNNER_TEMP/sign.p12")))
+case "$start" in 3082*) [ "$size" = $((16#${start:4:4} + 4)) ] || wrong "is not complete ($size bytes instead of $((16#${start:4:4} + 4)))" ;; esac
+DEVELOPER_ID_PASSWORD=$(printf %s "$DEVELOPER_ID_PASSWORD" | tr -d '\r\n')
 security create-keychain -p "$pass" "$chain"
 security set-keychain-settings -lut 7200 "$chain"
 security unlock-keychain -p "$pass" "$chain"
