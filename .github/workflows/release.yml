@@ -1,5 +1,7 @@
 # When a person publishes a release, this builds, tests and starts the app on a Mac at GitHub and adds the disk image to it.
-# Run by hand, it only builds and tests.
+# Run by hand, it does all of that except for the release: a rehearsal, with signing and notarizing too.
+# With the secrets DEVELOPER_ID_P12, DEVELOPER_ID_PASSWORD (tools/certificate.sh makes them), ASC_KEY, ASC_KEY_ID and ASC_ISSUER_ID
+# the app is signed with a Developer ID and notarized by Apple, without them it is signed ad hoc.
 name: release
 on:
   workflow_dispatch:
@@ -10,7 +12,7 @@ env:
 jobs:
   image:
     runs-on: macos-26
-    timeout-minutes: 45
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
         with: { persist-credentials: false }
@@ -22,6 +24,14 @@ jobs:
       - run: blood pkg fetch
       - run: blood test app
       - run: blood build kayato.main -o build/kayato --release
+      - name: The certificate
+        env:
+          DEVELOPER_ID_P12: ${{ secrets.DEVELOPER_ID_P12 }}
+          DEVELOPER_ID_PASSWORD: ${{ secrets.DEVELOPER_ID_PASSWORD }}
+          ASC_KEY: ${{ secrets.ASC_KEY }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+        run: bash tools/keychain.sh
       - run: bash tools/bundle.sh release
       - name: The app in the disk image starts and stays
         run: |
@@ -30,6 +40,13 @@ jobs:
           KAYATO_KEEP="$RUNNER_TEMP/keep" "$RUNNER_TEMP/image/KAYATO Blood.app/Contents/MacOS/kayato" & pid=$!
           sleep 15; kill -0 $pid; kill $pid; wait $pid || true
           hdiutil detach "$RUNNER_TEMP/image"
+      - name: Apple checks it
+        if: env.KAYATO_SIGN != ''
+        env:
+          ASC_KEY: ${{ secrets.ASC_KEY }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+        run: bash tools/notarize.sh build/release/*.dmg
       - run: shasum -a 256 build/release/*.dmg
       - name: Into the release
         if: github.event_name == 'release'

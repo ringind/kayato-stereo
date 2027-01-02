@@ -3,12 +3,14 @@
 [English](README.md) · **Deutsch**
 
 Eine Stereoanlage für den Mac: Plattenspieler, Equalizer, Tuner, CD-Player, Kassettendeck, Übungsplayer, Netzwerkplayer
-und Verstärker, gezeichnet wie echte Geräte und verkabelt wie echte Geräte. Eine native macOS-App. Version 1.1.0.
+und Verstärker, gezeichnet wie echte Geräte und verkabelt wie echte Geräte. Eine native macOS-App. Version 1.1.1.
 
 **Ein Leckerbissen für alle Vinylnostalgiker: Leg nicht irgendein Exemplar auf, sondern [deine eigene Pressung](#leg-deine-pressung-auf), mit ihrer
 Hülle, ihren Mittelbildern und ihren Seiten. Und [auch in ihrer Farbe](#farbiges-vinyl-und-picture-discs).**
 
-**Neu in 1.1.0: [Nimm den Plattenspieler in die Hand](#nimm-den-plattenspieler-in-die-hand). Auf dem ganzen Bildschirm, in 3D, während die Platte läuft.**
+**Neu in 1.1.0:** [Nimm den Plattenspieler in die Hand](#nimm-den-plattenspieler-in-die-hand), im Vollbild und in 3D ·
+[blättere durch deine ganze Sammlung](#blättere-durch-deine-ganze-sammlung) · [eigene Dateien als ganze Alben](#deine-eigenen-dateien) ·
+[im Gleichschritt mit Home Assistant](#im-gleichschritt-mit-home-assistant)
 
 ![Der PL-333 schräg von oben auf dem ganzen Bildschirm, mit offener Haube und einer roten Splatter-Platte, dahinter goldene Lichter](docs/images/3d-black-and-gold.webp)
 
@@ -21,7 +23,7 @@ Programmiersprache Blood geschrieben; nur eine dünne Schicht zu macOS ist Objec
 
 https://github.com/user-attachments/assets/054c372e-cf23-47ab-b56d-1386c6c46225
 
-![Die ganze Anlage](docs/images/stack.webp)
+![Die Anlage auf dem Schreibtisch eines Macs, auf dem Plattenspieler eine rote Splatter-Platte, an der Wand lehnen Cover; Alben und Cover sind erfunden](docs/images/stack.webp)
 
 ## Nimm den Plattenspieler in die Hand
 
@@ -41,7 +43,9 @@ auf die Rückseite. Die Platte spielt dabei weiter, und das Licht wandert über 
   <img src="docs/images/3d-mountains.webp" alt="Der Plattenspieler schwebt vor verschneiten Bergen" width="31.8%">
 </p>
 
-<sub>Die drei Bilder sind auf dem iPad mit <a href="https://github.com/Nachklang-io/kayato-homeassistant">KAYATO für Home Assistant</a> aufgenommen; es zeigt dasselbe 3D-Modell.</sub>
+<sub>Diese drei Bilder sind auf dem iPad mit <a href="https://github.com/Nachklang-io/kayato-homeassistant">KAYATO für Home Assistant</a> aufgenommen; es zeigt dasselbe 3D-Modell. Die nächsten stammen vom Mac.</sub>
+
+![Auf dem Mac: von der Seite vor den goldenen Lichtern und gedreht im Plattenladen](docs/images/3d-mac.webp)
 
 Du öffnest ihn mit **3D** in der Leiste oder mit einem Klick auf den Teller und **Vollbild in 3D…**.
 
@@ -107,6 +111,8 @@ dann kann sie sich auch auf deinem Plattenteller drehen.
 **COVERS** neben dem Arm öffnet ein Fenster mit deinen Hüllen: was du zuletzt gespielt hast, deine Favoriten und mit einem
 Discogs-Schlüssel auch **Meine Platten**, also Vinyl und CDs aus deiner eigenen Discogs-Sammlung.
 
+![Die Kiste im Plattenladen: Hüllen zum Durchblättern, darunter Suche und Ordnung](docs/images/collection-crate.webp)
+
 - **Drei Ansichten.** Eine Kiste zum Durchblättern, ein Karussell und ein Album-Fluss, in dem sich die vordere Hülle zu ihrer
   Titelliste umdreht. Ein Doppelklick neben die Hüllen führt zur nächsten.
 - **Vier Räume.** Schwarz & Gold, Plattenladen, Nussbaum, Acryl hell. Im Nussbaum-Raum ist die Kiste ein Regal, aus dem dir
@@ -123,6 +129,13 @@ Discogs-Schlüssel auch **Meine Platten**, also Vinyl und CDs aus deiner eigenen
   der Mitte oder auf der ganzen Scheibe, wie bei einer Picture Disc. Die App merkt sich die Wahl.
 - **Jeder Scan, den es gibt.** Der Knopf **i** nennt die Größe des Originals in Pixeln und die Quelle. Wurde die Vorder- oder
   Rückseite mehrmals gescannt oder haben Discogs und Spotify sie auch, wischst du hoch und runter durch die Fassungen.
+
+<p>
+  <img src="docs/images/collection-ring.webp" alt="Das Karussell im Nussbaum-Raum" width="49%">
+  <img src="docs/images/collection-flow.webp" alt="Der Album-Fluss vor hellem Acryl" width="49%">
+</p>
+
+<sub>Alben, Künstler und Cover in diesen Bildern sind erfunden.</sub>
 
 | Hand | Im Fenster | Im Vollbild |
 |---|---|---|
@@ -152,9 +165,29 @@ dieselben Platten:
   läuft, an derselben Stelle und steuert sie. Zu hören ist sie nur über die Lautsprecher dort, und danach liegt wieder deine
   eigene auf.
 
+![Die Alben aus Home Assistant als Karussell im Plattenladen](docs/images/home-assistant-albums.webp)
+
 Die neueste Änderung gilt. Ohne Verbindung geht alles wie bisher, und die Änderungen folgen später. Was auf dem Teller liegt,
 ist nur beim Mitspielen gemeinsam; deine Auswahl für den CD-Player bleibt auf dem Mac. Nötig sind Adresse und Zugriffstoken unter ⚙ → **IR-Steuerung**;
 **Mit KAYATO dort abgleichen** schaltet es ab.
+
+## Deine eigenen Dateien
+
+Musik, die auf deinem Mac liegt, legst du auf wie jede andere Platte: als ganzes Album, mit Namen und Cover.
+
+- **Dateien oder Ordner wählen.** Klick auf den Plattenteller und wähle **Eigene Audiodateien als Platte…**, an der CD-Lade
+  **Eigene Audiodateien als CD…**, am Kassettenfach **Eigene Audiodateien oder gespeicherte Aufnahme…** und am Übungsplayer die Taste **FILE**.
+- **Den Rest sagen die Tags.** Titel, Interpret, Album, Jahr, Nummer, Disc und Seite stehen in den Dateien: ID3 in MP3, WAV und AIFF
+  und die Tags von M4A und FLAC. Dateien ohne Tags gehen nach ihrem Namen.
+- **Mit Cover.** Das Bild aus den Dateien ist auf Hülle und Mittelbild; fehlt es, nimmt die App ein `cover.jpg` oder
+  `folder.jpg` daneben.
+- **Geschnitten wie eine Platte.** Zwei kurze Songs ergeben eine Single, ein Album füllt zwei Seiten, ein langes bekommt so viele
+  Platten, wie es braucht. Steht bei den Nummern `A1` oder `B3`, sind die Seiten genau so geschnitten.
+- **Alles andere auch.** Vinylfarbe und Plattenaufdruck sind wählbar, mit Interpret und Album in den Tags auch
+  [deine Pressung](#leg-deine-pressung-auf).
+
+Die App spielt MP3, M4A, AAC, FLAC, WAV, AIFF und CAF. Die Dateien bleiben, wo sie sind. Auf einmal passen höchstens 99 Dateien
+oder etwa drei Stunden hinein.
 
 ## Highlights
 
@@ -174,14 +207,14 @@ ist nur beim Mitspielen gemeinsam; deine Auswahl für den CD-Player bleibt auf d
 - **Ein natives Programm.** Kein eigener Server, keine Datensammlung. Die Anlage steht ohne Fensterrahmen
   auf dem Schreibtisch, scharf in jeder Größe.
 
-[3D-Modus](#nimm-den-plattenspieler-in-die-hand) · [Farbiges Vinyl](#farbiges-vinyl-und-picture-discs) · [Deine Pressung](#leg-deine-pressung-auf) · [Deine Sammlung](#blättere-durch-deine-ganze-sammlung) · [Highlights](#highlights) · [Geräte](#geräte) · [Installieren](#installieren) · [Freigaben](#freigaben) · [Architektur](#architektur) ·
+[3D-Modus](#nimm-den-plattenspieler-in-die-hand) · [Farbiges Vinyl](#farbiges-vinyl-und-picture-discs) · [Deine Pressung](#leg-deine-pressung-auf) · [Deine Sammlung](#blättere-durch-deine-ganze-sammlung) · [Home Assistant](#im-gleichschritt-mit-home-assistant) · [Eigene Dateien](#deine-eigenen-dateien) · [Highlights](#highlights) · [Geräte](#geräte) · [Installieren](#installieren) · [Freigaben](#freigaben) · [Architektur](#architektur) ·
 [Fehlerbehandlung](#fehlerbehandlung) · [FAQ](#faq) · [Entwickeln](#entwickeln)
 
 ## Geräte
 
 | Gerät | Was es kann |
 |---|---|
-| **PL-333** Plattenspieler | 3D-Modell auf der Grafikkarte. Platten aus Spotify oder aus eigenen Dateien, ganze Alben mit Titeln und Cover aus ihren Tags; der Arm lässt sich von Hand führen und rastet am Anfang eines Titels ein |
+| **PL-333** Plattenspieler | 3D-Modell auf der Grafikkarte. Platten aus Spotify oder aus eigenen Dateien, [ganze Alben](#deine-eigenen-dateien) mit Titeln und Cover; der Arm lässt sich von Hand führen und rastet am Anfang eines Titels ein |
 | **GR-777** Equalizer | Zehn Bänder je Kanal, fünf Speicher, doppelte Spektrumanzeige; steuert auf Wunsch ein echtes Gerät per Infrarot |
 | **F-550RDS** Tuner | Internetradio aus dem TuneIn-Verzeichnis, 36 Stationsplätze |
 | **PD-7700** CD-Player | CDs aus Spotify oder eigenen Dateien, Programm, EDIT für Kassetten, RESERVE; steuert auf Wunsch ein echtes Gerät per Infrarot |
@@ -210,7 +243,7 @@ wieder auflegen. Platte, CD und Kassette liegen nach einem Neustart wieder in ih
 
 Nötig ist ein Mac mit Apple-Chip und macOS 15 oder neuer.
 
-1. `KAYATO-Blood-1.1.0.dmg` unter [Releases](../../releases) laden, öffnen und **KAYATO Blood** auf **Applications** ziehen.
+1. `KAYATO-Blood-1.1.1.dmg` unter [Releases](../../releases) laden, öffnen und **KAYATO Blood** auf **Applications** ziehen.
 2. Die App ist ad hoc signiert und **nicht von Apple beglaubigt**. Beim ersten Start meldet macOS, dass es die App nicht
    prüfen kann. **Fertig** wählen, **Systemeinstellungen → Datenschutz & Sicherheit** öffnen, neben dem Hinweis zu
    KAYATO Blood auf **Dennoch öffnen** klicken und bestätigen. Das ist einmal je Version nötig.
@@ -249,7 +282,8 @@ Die App hat keinen eigenen Server und sammelt nichts. Sie spricht mit Spotify, T
 Home Assistant, und zwar jeweils nur, wenn du sie benutzt. Für echte Hüllen schickt sie Künstler, Titel und Strichcode eines
 Albums an MusicBrainz und lädt Bilder aus dem Cover Art Archive; sie liegen in `~/Library/Caches/KAYATO Blood`. Das lässt
 sich unter ⚙ → **Hüllen** abschalten. Mit einem Discogs-Schlüssel, den du dort eingibst, gehen Künstler und Titel auch an
-Discogs, wenn etwas fehlt; dessen Bilder werden nicht gespeichert. Zeigst du deine Sammlung, liest die App
+Discogs, wenn etwas fehlt; dessen Bilder werden nicht gespeichert. Bei eigenen Dateien fragt
+die App die Archive nur, wenn die Dateien kein Bild haben oder du eine Version wählst. Zeigst du deine Sammlung, liest die App
 dort auch deren Liste und merkt sich davon nur die Nummern der Veröffentlichungen, die du einem Album zugeordnet hast.
 
 ## Architektur
@@ -290,13 +324,14 @@ das Fenster gerade beschäftigt ist.
 |---|---|
 | `app/src/rack` | die Anlage: Nachrichten, Anordnung, Fenster, Profile, was gemerkt wird |
 | `app/src/tt`, `eq`, `tuner`, `cd`, `deck`, `loops`, `netplay`, `pod`, `amp` | je Gerät ein Ordner: Zustand, Tasten, Anzeigen |
-| `app/src/engine`, `sound`, `mp3` | Ton-Engine; die Threads darum herum; MP3-Encoder in Blood |
+| `app/src/engine`, `sound`, `mp3`, `tags` | Ton-Engine; die Threads darum herum; MP3-Encoder in Blood; die Tags eigener Dateien |
 | `app/src/front`, `scene`, `wall` | gezeichnete Fronten; 3D-Modell; Hüllen an der Wand |
 | `app/src/spotify`, `radio`, `tube`, `home`, `archive`, `vinyl` | Spotify, TuneIn, YouTube-Suche, Home Assistant, echte Hüllen, farbiges Vinyl |
 | `app/src/setup`, `words` | die Einstellungsdatei; Englisch und Deutsch |
 | `app/host/mac` | die dünne Schicht in Objective-C für alles, was Blood nicht erreicht: Tonausgabe und -eingang, Dekodieren, HTTPS, Schlüsselbund, Fenster, Metal |
 | `app/host/linux` | Platzhalter, damit Tests und Bilder unter Linux laufen |
-| `tools` | App-Paket und Disk-Image, Schriften-Generator, Shader-Prüfung |
+| `tools` | App-Paket und Disk-Image, Schriften-Generator, Prüfungen für Shader, Grafikkarte und die Verbindung zu Home Assistant |
+| `.github/workflows` | bauen und testen auf einem Mac bei GitHub und hängen das Disk-Image an ein veröffentlichtes Release |
 
 ## Fehlerbehandlung
 
@@ -320,6 +355,8 @@ Die Regel: Die Anlage spielt weiter, die Meldung sagt, was zu tun ist, und nicht
 | Port 8765 ist belegt … | Ein anderes Programm benutzt den Port der Anmeldung. Dieses während der Anmeldung beenden |
 | Die Spotify-Anmeldung wurde abgelehnt / hat zu lange gedauert | Client-ID und Redirect URI prüfen, dann neu anmelden |
 | TuneIn antwortet nicht / Kein Stream gefunden | Das Verzeichnis oder der Sender ist nicht erreichbar. Einen anderen Sender versuchen |
+| Keine dieser Dateien lässt sich abspielen | Der Mac kann das Format nicht lesen, oder die Dateien sind geschützt. In MP3, M4A oder FLAC umwandeln |
+| Nur die ersten Dateien sind dabei … | Mehr als 99 Dateien oder etwa drei Stunden gewählt. Den Rest getrennt auflegen |
 | Home Assistant nicht erreichbar | Adresse und Netz prüfen, dazu die Freigabe „Lokales Netzwerk“ |
 | Zugangsschlüssel abgelehnt (401) | In Home Assistant ein neues langlebiges Zugriffstoken anlegen und unter ⚙ → IR-Steuerung eintragen |
 | macOS-Erlaubnis fehlt … | In den Systemeinstellungen erlauben, dann die Funktion wieder einschalten |
@@ -384,7 +421,9 @@ die App starten, nicht das nackte Programm. `tools/bundle.sh release` signiert s
 
 Bilder ohne Bildschirm: `KAYATO_TALL=1 KAYATO_ASSETS=$PWD/app/assets build/kayato --headless-render out.png --frames 30`.
 `KAYATO_TALL=1` lässt die gemerkten Einstellungen weg; `KAYATO_ZOOM`, `KAYATO_LANG`, `KAYATO_MENU` und `KAYATO_SHOW`
-bestimmen, was zu sehen ist. Die Bilder in dieser Datei sind so entstanden; die Songs darin sind erfunden.
+bestimmen, was zu sehen ist. Die Bilder der einzelnen Geräte in dieser Datei sind so entstanden, die übrigen auf einem Mac. Songs, Alben
+und Cover darin sind erfunden. `KAYATO_FILES=Ordner` legt beim Start eigene Dateien auf, mit `KAYATO_INTO=cd` oder `deck` in ein
+anderes Gerät; `tools/own_files.py` macht dafür ein Album aus stummen Dateien mit Tags.
 
 Wie gleichmäßig es läuft: `KAYATO_WATCH=1` schreibt alle zehn Sekunden, wie oft der Ton leerlief und wie weit die Bilder auseinanderlagen.
 Wie lange die Grafikkarte am Plattenspieler arbeitet: `tools/stage_bench.m`, wie es geht, steht am Anfang der Datei.

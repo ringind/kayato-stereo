@@ -3,12 +3,14 @@
 **English** · [Deutsch](README.de.md)
 
 A hi-fi stack for the Mac: turntable, equalizer, tuner, CD player, cassette deck, practice player, network player and
-amplifier, drawn like real units and connected like real units. A native macOS app. Version 1.1.0.
+amplifier, drawn like real units and connected like real units. A native macOS app. Version 1.1.1.
 
 **A treat for everybody who misses vinyl: put on not just any copy of an album, but [your own pressing](#put-on-your-pressing), with its
 sleeve, its labels and its sides. And [in its colour, too](#coloured-vinyl-and-picture-discs).**
 
-**New in 1.1.0: [Take the turntable in your hand](#take-the-turntable-in-your-hand). On the whole screen, in 3D, while the record plays.**
+**New in 1.1.0:** [take the turntable in your hand](#take-the-turntable-in-your-hand), on the whole screen and in 3D ·
+[leaf through your whole collection](#leaf-through-your-whole-collection) · [your own files as whole albums](#your-own-files) ·
+[in step with Home Assistant](#in-step-with-home-assistant)
 
 ![The PL-333 seen from above on the whole screen, its cover open, a red splatter record on it, golden lights behind](docs/images/3d-black-and-gold.webp)
 
@@ -21,7 +23,7 @@ programming language Blood; only a thin layer to macOS is Objective-C and Metal.
 
 https://github.com/user-attachments/assets/054c372e-cf23-47ab-b56d-1386c6c46225
 
-![The whole stack](docs/images/stack.webp)
+![The stack on the desktop of a Mac, a red splatter record on the turntable, covers leaning at the wall; albums and covers are made up](docs/images/stack.webp)
 
 ## Take the turntable in your hand
 
@@ -41,7 +43,9 @@ plays on meanwhile, and the light wanders over the grooves.
   <img src="docs/images/3d-mountains.webp" alt="The turntable floats in front of snowy mountains" width="31.8%">
 </p>
 
-<sub>The three pictures were taken on an iPad with <a href="https://github.com/Nachklang-io/kayato-homeassistant">KAYATO for Home Assistant</a>; it shows the same 3D model.</sub>
+<sub>These three pictures were taken on an iPad with <a href="https://github.com/Nachklang-io/kayato-homeassistant">KAYATO for Home Assistant</a>; it shows the same 3D model. The next ones are from the Mac.</sub>
+
+![On the Mac: from the side in front of the golden lights, and turned in the record shop](docs/images/3d-mac.webp)
 
 Open it with **3D** in the bar, or with a click on the platter and **Whole screen in 3D…**.
 
@@ -104,6 +108,8 @@ turn on your platter.
 **COVERS** beside the arm opens a window with your sleeves: what you played lately, your favorites and, with a Discogs key,
 **My records**: the vinyl and the CDs of your own Discogs collection.
 
+![The crate in the record shop: sleeves to flip through, search and order below](docs/images/collection-crate.webp)
+
 - **Three views.** A crate to flip through, a carousel, and an album flow in which the sleeve in front turns over to its
   titles. A double click beside the sleeves goes on to the next one.
 - **Four rooms.** Black and gold, record shop, walnut, light acrylic. In the walnut room the crate is a shelf with the spines
@@ -119,6 +125,13 @@ turn on your platter.
   covers the whole record, like a picture disc. The choice is remembered.
 - **Every scan there is.** The **i** button tells how many pixels the original has and who shows it. If the front or the
   back was scanned several times, or Discogs and Spotify have it too, swipe up and down through the versions.
+
+<p>
+  <img src="docs/images/collection-ring.webp" alt="The carousel in the walnut room" width="49%">
+  <img src="docs/images/collection-flow.webp" alt="The album flow in front of light acrylic" width="49%">
+</p>
+
+<sub>Albums, artists and covers in these pictures are made up.</sub>
 
 | Hand | In the window | On the whole screen |
 |---|---|---|
@@ -147,9 +160,27 @@ know the same records:
 - **Play along.** With the switch **Play along when Home Assistant plays** the turntable shows the record that plays there, at
   the same place, and steers it. It sounds from the speakers there only, and your own record comes back afterwards.
 
+![The albums from Home Assistant as a carousel in the record shop](docs/images/home-assistant-albums.webp)
+
 The newest change wins. Without a connection everything works as before, and the changes follow later. What is on the
 platter is shared only while you play along; your choices for the CD player stay on the Mac. It needs the address and the access token under ⚙ → **IR
 control**; **Share with KAYATO there** switches it off.
+
+## Your own files
+
+Music that lies on your Mac goes on like any other record: as a whole album, with its names and its cover.
+
+- **Choose files or a folder.** Click the platter and choose **Own audio files as a record…**, or **Own audio files as a CD…** at the
+  CD tray, **Own audio files or a saved recording…** at the cassette well, and the **FILE** key on the practice player.
+- **The tags tell the rest.** Title, artist, album, year, number, disc and side come from the files: ID3 in MP3, WAV and AIFF, and the
+  tags of M4A and FLAC. Files without tags go by their names.
+- **With its cover.** The picture inside the files is on sleeve and label; without one, a `cover.jpg` or `folder.jpg` beside them.
+- **Cut like a record.** Two short songs make a single, an album fills two sides, a long one takes as many records as it needs.
+  If the numbers say `A1` or `B3`, that is how the sides are cut.
+- **Everything else, too.** Colour of the vinyl and picture on the label can be chosen; with artist and album in the tags,
+  [your pressing](#put-on-your-pressing) as well.
+
+It plays MP3, M4A, AAC, FLAC, WAV, AIFF and CAF. The files stay where they are. At most 99 files or about three hours go in at once.
 
 ## Highlights
 
@@ -167,14 +198,14 @@ control**; **Share with KAYATO there** switches it off.
 - **It steers real hi-fi units.** Infrared and switched sockets through Home Assistant.
 - **One native program.** No server of its own, no data collection. The stack stands on the desktop without a window frame, sharp at every size.
 
-[3D mode](#take-the-turntable-in-your-hand) · [Coloured vinyl](#coloured-vinyl-and-picture-discs) · [Your pressing](#put-on-your-pressing) · [Your collection](#leaf-through-your-whole-collection) · [Highlights](#highlights) · [Units](#units) · [Installing](#installing) · [Permissions](#permissions) · [Architecture](#architecture) ·
+[3D mode](#take-the-turntable-in-your-hand) · [Coloured vinyl](#coloured-vinyl-and-picture-discs) · [Your pressing](#put-on-your-pressing) · [Your collection](#leaf-through-your-whole-collection) · [Home Assistant](#in-step-with-home-assistant) · [Your own files](#your-own-files) · [Highlights](#highlights) · [Units](#units) · [Installing](#installing) · [Permissions](#permissions) · [Architecture](#architecture) ·
 [Error handling](#error-handling) · [FAQ](#faq) · [Developing](#developing)
 
 ## Units
 
 | Unit | What it does |
 |---|---|
-| **PL-333** turntable | 3D model on the graphics card. Records from Spotify or from your own files, whole albums with the titles and the cover from their tags; the arm can be led by hand and catches at the beginning of a title |
+| **PL-333** turntable | 3D model on the graphics card. Records from Spotify or from your own files, [whole albums](#your-own-files) with titles and cover; the arm can be led by hand and catches at the beginning of a title |
 | **GR-777** equalizer | Ten bands per channel, five memories, double spectrum display; can steer a real unit by infrared |
 | **F-550RDS** tuner | Internet radio from the TuneIn directory, 36 station places |
 | **PD-7700** CD player | CDs from Spotify or your own files, programme, EDIT for cassettes, RESERVE; can steer a real unit by infrared |
@@ -203,7 +234,7 @@ after a restart; nothing starts by itself.
 
 You need a Mac with Apple silicon and macOS 15 or later.
 
-1. Download `KAYATO-Blood-1.1.0.dmg` from [Releases](../../releases), open it and drag **KAYATO Blood** onto **Applications**.
+1. Download `KAYATO-Blood-1.1.1.dmg` from [Releases](../../releases), open it and drag **KAYATO Blood** onto **Applications**.
 2. The app is signed ad hoc and **not notarised by Apple**. On the first start macOS says that it cannot check the app.
    Choose **Done**, open **System Settings → Privacy & Security**, click **Open Anyway** next to the message about
    KAYATO Blood and confirm. This is needed once per version.
@@ -242,7 +273,7 @@ The app has no server of its own and collects nothing. It talks to Spotify, Tune
 Home Assistant, each only when you use it. For real sleeves it sends artist, title and barcode of an album to MusicBrainz
 and fetches pictures from the Cover Art Archive; they are kept in `~/Library/Caches/KAYATO Blood`. You can switch that
 off under ⚙ → **Covers**. If you enter a Discogs key there, artist and title also go to Discogs when something is missing;
-its pictures are not stored. If you show your collection, the app also reads its list there and keeps nothing of it but the
+its pictures are not stored. For your own files the archives are asked only when the files have no picture, or when you choose a version. If you show your collection, the app also reads its list there and keeps nothing of it but the
 numbers of the releases that you matched with an album.
 
 ## Architecture
@@ -282,13 +313,14 @@ to the moment of each screen refresh, so that arm, platter and cover move evenly
 |---|---|
 | `app/src/rack` | the stack: messages, layout, panels, profiles, what is kept |
 | `app/src/tt`, `eq`, `tuner`, `cd`, `deck`, `loops`, `netplay`, `pod`, `amp` | one folder per unit: state, keys, displays |
-| `app/src/engine`, `sound`, `mp3` | sound engine; the threads around it; MP3 encoder written in Blood |
+| `app/src/engine`, `sound`, `mp3`, `tags` | sound engine; the threads around it; MP3 encoder written in Blood; the tags of your own files |
 | `app/src/front`, `scene`, `wall` | drawn fronts; 3D model; sleeves at the wall |
 | `app/src/spotify`, `radio`, `tube`, `home`, `archive`, `vinyl` | Spotify, TuneIn, YouTube search, Home Assistant, real sleeves, coloured vinyl |
 | `app/src/setup`, `words` | the settings file; English and German |
 | `app/host/mac` | the thin layer in Objective-C for what Blood cannot reach: sound output and input, decoding, HTTPS, keychain, windows, Metal |
 | `app/host/linux` | stand-ins, so that tests and pictures run on Linux |
-| `tools` | app bundle and disk image, font generator, shader check |
+| `tools` | app bundle and disk image, font generator, checks of shader, graphics card and the line to Home Assistant |
+| `.github/workflows` | builds and tests on a Mac at GitHub, and adds the disk image to a published release |
 
 ## Error handling
 
@@ -311,6 +343,8 @@ The rule: the stack goes on playing, the message says what to do, and nothing is
 | Port 8765 is in use … | Another program uses the port of the sign-in. Quit it during the sign-in |
 | Spotify sign-in was refused / took too long | Check client ID and redirect URI, then sign in again |
 | TuneIn does not answer / No stream | The directory or the station cannot be reached. Try another station |
+| None of these files can be played | The Mac cannot read the format, or the files are protected. Convert them to MP3, M4A or FLAC |
+| Only the first files were taken … | More than 99 files or about three hours were chosen. Put on the rest separately |
 | Home Assistant not reachable | Check address and network, and the Local Network permission |
 | Access token rejected (401) | Create a new long-lived token in Home Assistant and enter it under ⚙ → IR control |
 | macOS permission missing … | Allow it in System Settings, then switch the function on again |
@@ -372,7 +406,9 @@ so start the app, not the bare program. `tools/bundle.sh release` signs it ad ho
 
 Pictures without a screen: `KAYATO_TALL=1 KAYATO_ASSETS=$PWD/app/assets build/kayato --headless-render out.png --frames 30`.
 `KAYATO_TALL=1` leaves out the kept settings; `KAYATO_ZOOM`, `KAYATO_LANG`, `KAYATO_MENU` and `KAYATO_SHOW` choose what is seen.
-The pictures in this file were made like this; the songs in them are invented.
+The pictures of the single units in this file were made like this, the others on a Mac. Songs, albums and covers in them are invented.
+`KAYATO_FILES=folder` puts on your own files at the start, with `KAYATO_INTO=cd` or `deck` into another unit;
+`tools/own_files.py` makes an album of silent files with tags for trying.
 
 How evenly it runs: `KAYATO_WATCH=1` prints every ten seconds how often the sound ran dry and how far apart the pictures came.
 How long the graphics card works on the turntable: `tools/stage_bench.m`, its first lines say how.

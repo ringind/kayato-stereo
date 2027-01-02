@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.1.1 – unreleased
+## 1.1.1 – 2027-01-02
 
 - **COVERS** shows the pictures of your own files, too. In 1.1.0 they stood there as plain sleeves with their names
 
