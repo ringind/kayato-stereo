@@ -171,7 +171,7 @@ priv fn Rack.shelf_sort(mut s: Rack, front: u64) {
 /// The number of the sleeve in front, or 0.
 priv fn Rack.shelf_key(s: Rack) -> u64 { if s.shelf.front < s.shelf.row.len() { s.shelf.items[s.shelf.row[s.shelf.front]].key } else { 0 } }
 /// Builds the list again when something in it has changed.
-priv fn Rack.shelf_renew(mut s: Rack) {
+pub fn Rack.shelf_renew(mut s: Rack) {
     let list = s.shelf_list()
     let mark = "${list}"
     if list == 0 { for x in s.wall { mark.push("|${x.key()}|"); let p = s.pages_of(x); if !p.is_empty() { mark.push(p[0]) } }; mark.push("|${s.set.past.len()}|${s.sharing.times_rev}") } else if list == 1 { mark.push("|${s.set.favorites_by}"); for f in s.set.favorites { mark.push("|${f.id}${if f.cover.is_empty() { "" } else { "+" }}") } } else if list == 3 { mark.push("|${s.shelf.albums_rev}") } else { mark.push("|${s.shelf.records_rev}") }
@@ -594,7 +594,7 @@ pub fn shoot(table: std.sync.Shared<std.sync.Mutex<Shots>>, who: str) needs { ho
         std.sync.Shared.with_mutex(table) { mut d => quit = d.quit; if !d.wants.is_empty() { let w = d.wants.remove(0) catch { _ => return }; if !w.page { d.doing.push(w.key) }; shot = .Some(move w) } }
         if quit { return }
         let .Some(w) = move shot else { std.sys.Clock.sleep(std.time.millis(40)); continue }
-        let raw = if archive.is_address(w.at) { archive.picture(dir, w.at, who) } else if home.is_picture(w.at) { home.picture(w.at) } else { archive.quick(w.at) }
+        let raw = if w.at.starts_with("/") { tags.picture(w.at) } else if archive.is_address(w.at) { archive.picture(dir, w.at, who) } else if home.is_picture(w.at) { home.picture(w.at) } else { archive.quick(w.at) }
         if w.page { std.sync.Shared.with_mutex(table) { mut d => d.pages.push((w.key, raw.clone())) }; continue }
         if !raw.is_empty() { host.Sys.shelf_photo(w.key, raw.view_of()) }
         std.sync.Shared.with_mutex(table) { mut d => d.got.push((w.key, !raw.is_empty())); d.doing = d.doing.filter() { k => k != w.key } }
@@ -609,7 +609,7 @@ pub fn refine(table: std.sync.Shared<std.sync.Mutex<Shots>>) needs { host.Sys, s
         std.sync.Shared.with_mutex(table) { mut d => quit = d.quit; std.mem.swap(mut want, mut d.fine) }
         if quit { return }
         let .Some((number, at)) = move want else { std.sys.Clock.sleep(std.time.millis(80)); continue }
-        let raw = if home.is_picture(at) { home.picture(at) } else { archive.picture(dir, at, "o") }
+        let raw = if at.starts_with("/") { tags.picture(at) } else if home.is_picture(at) { home.picture(at) } else { archive.picture(dir, at, "o") }
         // now and then somebody has scanned into a document
         if raw.len() < 64 || (raw[0] == '%' && raw[1] == 'P') { raw = [] }
         host.Sys.page_fine(number, raw.view_of())

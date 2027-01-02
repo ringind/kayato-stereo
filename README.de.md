@@ -3,12 +3,14 @@
 [English](README.md) · **Deutsch**
 
 Eine Stereoanlage für den Mac: Plattenspieler, Equalizer, Tuner, CD-Player, Kassettendeck, Übungsplayer, Netzwerkplayer
-und Verstärker, gezeichnet wie echte Geräte und verkabelt wie echte Geräte. Eine native macOS-App. Version 1.0.0.
+und Verstärker, gezeichnet wie echte Geräte und verkabelt wie echte Geräte. Eine native macOS-App. Version 1.1.0.
 
 **Ein Leckerbissen für alle Vinylnostalgiker: Leg nicht irgendein Exemplar auf, sondern [deine eigene Pressung](#leg-deine-pressung-auf), mit ihrer
 Hülle, ihren Mittelbildern und ihren Seiten. Und [auch in ihrer Farbe](#farbiges-vinyl-und-picture-discs).**
 
-![Rot mit schwarzem Splatter, blau-weiß marmoriert, orange in klar und eine Picture Disc auf dem PL-333; Album und Mittelbild sind für dieses Bild erfunden](docs/images/coloured-vinyl.webp)
+**Neu in 1.1.0: [Nimm den Plattenspieler in die Hand](#nimm-den-plattenspieler-in-die-hand). Auf dem ganzen Bildschirm, in 3D, während die Platte läuft.**
+
+![Der PL-333 schräg von oben auf dem ganzen Bildschirm, mit offener Haube und einer roten Splatter-Platte, dahinter goldene Lichter](docs/images/3d-black-and-gold.webp)
 
 <a href="https://blood-lang.org"><img src="docs/images/blood-icon.svg" alt="Blood" width="56" align="left" hspace="12"></a>
 
@@ -21,10 +23,45 @@ https://github.com/user-attachments/assets/054c372e-cf23-47ab-b56d-1386c6c46225
 
 ![Die ganze Anlage](docs/images/stack.webp)
 
+## Nimm den Plattenspieler in die Hand
+
+Ein Klick auf **3D**, und der PL-333 schwebt auf dem ganzen Bildschirm. Dreh ihn, kipp ihn, schau ihm unter die Haube oder
+auf die Rückseite. Die Platte spielt dabei weiter, und das Licht wandert über die Rillen.
+
+- **Von Hand oder als Show.** Zieh ihn in jede Richtung, oder lass ihn links herum, rechts herum oder zufällig um alle
+  Achsen laufen, mit 1 bis 20 Umdrehungen in der Minute. Lässt du ihn los, schwingt er sanft aus.
+- **Haube auf, Haube zu.** Auf Knopfdruck, auch mitten in der Drehung.
+- **Dein Hintergrund.** Schwarz, einer der vier Räume der Sammlung, das Cover der aufgelegten Platte oder ein eigenes Bild.
+  Cover und eigenes Bild auf Wunsch unscharf.
+- **Acryl, das spiegelt.** Was hinter dem Plattenspieler steht, siehst du auch in seiner Haube, in jeder Lage anders.
+- **Nur der Plattenspieler.** Die Tasten kommen mit einem Klick und gehen nach fünf Sekunden von selbst.
+
+<p>
+  <img src="docs/images/3d-own-picture.webp" alt="Der Plattenspieler nach links gekippt, hinter der klaren Haube ein eigenes Bild mit einem Gitarristen" width="66%">
+  <img src="docs/images/3d-mountains.webp" alt="Der Plattenspieler schwebt vor verschneiten Bergen" width="31.8%">
+</p>
+
+<sub>Die drei Bilder sind auf dem iPad mit <a href="https://github.com/Nachklang-io/kayato-homeassistant">KAYATO für Home Assistant</a> aufgenommen; es zeigt dasselbe 3D-Modell.</sub>
+
+Du öffnest ihn mit **3D** in der Leiste oder mit einem Klick auf den Teller und **Vollbild in 3D…**.
+
+| Hand | Was geschieht |
+|---|---|
+| Klick neben die Tasten | Tasten zeigen oder wegschicken |
+| Ziehen, zwei Finger, Pfeiltasten | drehen |
+| Zwei Finger drehen / aufziehen | um die Blickachse drehen / vergrößern |
+| `1` bis `4` | von Hand, links herum, rechts herum, zufällig |
+| `+` `-` | schneller, langsamer |
+| `L` oder Leertaste | Haube auf und zu |
+| `B` | Hintergründe |
+| `0`, Doppelklick / `Esc` | gewohnte Ansicht / beenden |
+
 ## Farbiges Vinyl und Picture Discs
 
 War deine rot und durchscheinend? Mit Splatter, marmoriert, halb und halb? Dann dreht sie sich genau so auf dem Teller,
 in 3D und mit Licht, das über die Rillen läuft.
+
+![Rot mit schwarzem Splatter, blau-weiß marmoriert, orange in klar und eine Picture Disc auf dem PL-333; Album und Mittelbild sind für dieses Bild erfunden](docs/images/coloured-vinyl.webp)
 
 - **Die Farbe deiner Pressung.** Wähle die Pressung, die du besitzt, und die Platte bekommt die Farbe und das Muster, die
   der Katalog für sie nennt. Durch klares und durchscheinendes Vinyl schimmert der Plattenteller.
@@ -65,6 +102,60 @@ Die Bilder kommen von [MusicBrainz](https://musicbrainz.org) und dem [Cover Art 
 einem eigenen kostenlosen Schlüssel auch von [Discogs](https://www.discogs.com). Deine Pressung fehlt? Trag sie dort ein,
 dann kann sie sich auch auf deinem Plattenteller drehen.
 
+## Blättere durch deine ganze Sammlung
+
+**COVERS** neben dem Arm öffnet ein Fenster mit deinen Hüllen: was du zuletzt gespielt hast, deine Favoriten und mit einem
+Discogs-Schlüssel auch **Meine Platten**, also Vinyl und CDs aus deiner eigenen Discogs-Sammlung.
+
+- **Drei Ansichten.** Eine Kiste zum Durchblättern, ein Karussell und ein Album-Fluss, in dem sich die vordere Hülle zu ihrer
+  Titelliste umdreht. Ein Doppelklick neben die Hüllen führt zur nächsten.
+- **Vier Räume.** Schwarz & Gold, Plattenladen, Nussbaum, Acryl hell. Im Nussbaum-Raum ist die Kiste ein Regal, aus dem dir
+  die Hüllenrücken entgegenschauen.
+- **Was du siehst, wird aufgelegt.** Doppelklick auf eine Hülle, und ihre Platte kommt auf den Teller. Eine Platte aus deiner Sammlung liegt in genau deiner Pressung auf dem Teller: mit ihrer
+  Farbe, ihren Mittelbildern und ihren Seiten. Das Album bei Spotify findet die App über Künstler und Titel. Ist sie nicht
+  sicher, fragt sie einmal und merkt es sich. Was es bei Spotify nicht gibt, bleibt zum Ansehen in der Reihe.
+- **Schnell gefunden.** Nach Künstler, Titel, Jahr oder Zugang ordnen, suchen oder an den Buchstaben entlangfahren.
+- **Bis ins Kleingedruckte.** Im Vollbild wischst du durch alle Bilder einer Pressung. Stammen sie aus dem Cover Art Archive,
+  lädt die App den Scan so, wie er hochgeladen wurde: aufziehen, am Rad drehen oder doppelklicken und nachlesen, wer den Bass
+  gespielt hat.
+- **Dein Mittelbild auf der Platte.** Klick auf den Teller, **Plattenaufdruck wählen…**: Nimm für jede Seite irgendeines der
+  Fotos, die die Archive von dieser Pressung haben, oder die Vorder- oder Rückseite der Hülle. Das Bild liegt in
+  der Mitte oder auf der ganzen Scheibe, wie bei einer Picture Disc. Die App merkt sich die Wahl.
+- **Jeder Scan, den es gibt.** Der Knopf **i** nennt die Größe des Originals in Pixeln und die Quelle. Wurde die Vorder- oder
+  Rückseite mehrmals gescannt oder haben Discogs und Spotify sie auch, wischst du hoch und runter durch die Fassungen.
+
+| Hand | Im Fenster | Im Vollbild |
+|---|---|---|
+| `←` `→`, seitlich ziehen oder zwei Finger | blättern | nächstes Bild |
+| `↑` `↓`, hoch und runter ziehen oder zwei Finger | blättern | nächste Fassung desselben Bildes |
+| `I`, Klick auf **i** | | Größe des Originals in Pixeln, Quelle, Fassung |
+| Eingabetaste, Doppelklick auf eine Hülle | auflegen | |
+| Leertaste, Klick auf die vordere | umdrehen | |
+| `V`, Doppelklick neben die Hüllen | nächste Ansicht | Doppelklick: vergrößern |
+| `D` / `F` | nächstes Design / Vollbild | |
+| `+` `-` `0`, Aufziehen, Rad | | vergrößern, verkleinern, ganz zeigen |
+
+**Meine Platten** braucht einen [kostenlosen Schlüssel](#leg-deine-pressung-auf) (⚙ → **Hüllen**) und dort den Schalter
+**Sammlung zeigen (hinter COVERS)**. Die App liest die Liste nur, alle fünf Stunden neu, und speichert sie nicht.
+
+### Im Gleichschritt mit Home Assistant
+
+Läuft bei dir [KAYATO für Home Assistant](https://github.com/Nachklang-io/kayato-homeassistant) ab 0.16.0, kennen beide
+dieselben Platten:
+
+- **Die Alben von dort sind auch hier.** COVERS bekommt eine Liste **Home Assistant** mit den Alben der dortigen Bibliothek.
+  Sie spielen über Spotify; was dort keine Nummer hat, sucht die App über Künstler und Titel.
+- **Überall dieselben Favoriten**, in derselben Reihenfolge, und die zuletzt gespielten Platten, egal wo du sie aufgelegt hast.
+- **Einmal gewählt.** Pressung, Vinylfarbe und Plattenaufdruck gehören zum Album und gehen mit. Farbiges Vinyl hat überall
+  dasselbe Muster.
+- **Mitspielen.** Mit dem Schalter **Mitspielen, wenn Home Assistant spielt** zeigt der Plattenspieler die Platte, die dort
+  läuft, an derselben Stelle und steuert sie. Zu hören ist sie nur über die Lautsprecher dort, und danach liegt wieder deine
+  eigene auf.
+
+Die neueste Änderung gilt. Ohne Verbindung geht alles wie bisher, und die Änderungen folgen später. Was auf dem Teller liegt,
+ist nur beim Mitspielen gemeinsam; deine Auswahl für den CD-Player bleibt auf dem Mac. Nötig sind Adresse und Zugriffstoken unter ⚙ → **IR-Steuerung**;
+**Mit KAYATO dort abgleichen** schaltet es ab.
+
 ## Highlights
 
 - **Ein Plattenspieler in 3D.** Bis zum Armlager modelliert, auf der Grafikkarte beleuchtet, bei jedem Bildwechsel
@@ -78,19 +169,19 @@ dann kann sie sich auch auf deinem Plattenteller drehen.
 - **Üben mit A-B-Schleifen.** Tonhöhe und Tempo unabhängig voneinander, für Spotify, eigene Dateien und YouTube.
 - **Deine Favoriten.** Alben, Playlists und Lieder für Plattenspieler und CD-Player, in eigener Reihenfolge oder nach dem Alphabet.
 - **Platten an der Wand.** Die letzten zehn Cover lehnen maßstabsgerecht neben der Anlage und lassen sich wieder auflegen.
-  COVERS neben dem Arm räumt sie weg.
+  Ein Schalter unter ⚙ → **Hüllen** räumt sie weg; [COVERS](#blättere-durch-deine-ganze-sammlung) neben dem Arm zeigt viel mehr.
 - **Steuert echte Hi-Fi-Geräte.** Infrarot und geschaltete Steckdosen über Home Assistant.
 - **Ein natives Programm.** Kein eigener Server, keine Datensammlung. Die Anlage steht ohne Fensterrahmen
   auf dem Schreibtisch, scharf in jeder Größe.
 
-[Farbiges Vinyl](#farbiges-vinyl-und-picture-discs) · [Deine Pressung](#leg-deine-pressung-auf) · [Highlights](#highlights) · [Geräte](#geräte) · [Installieren](#installieren) · [Freigaben](#freigaben) · [Architektur](#architektur) ·
+[3D-Modus](#nimm-den-plattenspieler-in-die-hand) · [Farbiges Vinyl](#farbiges-vinyl-und-picture-discs) · [Deine Pressung](#leg-deine-pressung-auf) · [Deine Sammlung](#blättere-durch-deine-ganze-sammlung) · [Highlights](#highlights) · [Geräte](#geräte) · [Installieren](#installieren) · [Freigaben](#freigaben) · [Architektur](#architektur) ·
 [Fehlerbehandlung](#fehlerbehandlung) · [FAQ](#faq) · [Entwickeln](#entwickeln)
 
 ## Geräte
 
 | Gerät | Was es kann |
 |---|---|
-| **PL-333** Plattenspieler | 3D-Modell auf der Grafikkarte. Platten aus Spotify oder aus eigenen Dateien; der Arm lässt sich von Hand führen und rastet am Anfang eines Titels ein |
+| **PL-333** Plattenspieler | 3D-Modell auf der Grafikkarte. Platten aus Spotify oder aus eigenen Dateien, ganze Alben mit Titeln und Cover aus ihren Tags; der Arm lässt sich von Hand führen und rastet am Anfang eines Titels ein |
 | **GR-777** Equalizer | Zehn Bänder je Kanal, fünf Speicher, doppelte Spektrumanzeige; steuert auf Wunsch ein echtes Gerät per Infrarot |
 | **F-550RDS** Tuner | Internetradio aus dem TuneIn-Verzeichnis, 36 Stationsplätze |
 | **PD-7700** CD-Player | CDs aus Spotify oder eigenen Dateien, Programm, EDIT für Kassetten, RESERVE; steuert auf Wunsch ein echtes Gerät per Infrarot |
@@ -119,7 +210,7 @@ wieder auflegen. Platte, CD und Kassette liegen nach einem Neustart wieder in ih
 
 Nötig ist ein Mac mit Apple-Chip und macOS 15 oder neuer.
 
-1. `KAYATO-Blood-1.0.0.dmg` unter [Releases](../../releases) laden, öffnen und **KAYATO Blood** auf **Applications** ziehen.
+1. `KAYATO-Blood-1.1.0.dmg` unter [Releases](../../releases) laden, öffnen und **KAYATO Blood** auf **Applications** ziehen.
 2. Die App ist ad hoc signiert und **nicht von Apple beglaubigt**. Beim ersten Start meldet macOS, dass es die App nicht
    prüfen kann. **Fertig** wählen, **Systemeinstellungen → Datenschutz & Sicherheit** öffnen, neben dem Hinweis zu
    KAYATO Blood auf **Dennoch öffnen** klicken und bestätigen. Das ist einmal je Version nötig.
@@ -141,13 +232,15 @@ macOS fragt, sobald eine Funktion zum ersten Mal eine Freigabe braucht. Alles an
 |---|---|
 | Mac-Ton über den Verstärker (Spotify mit Equalizer, Effekten und Aufnahme) | Bildschirm- & Systemaudioaufnahme → „Nur Systemaudioaufnahme“ |
 | AUX am A-676 (Eingang der Soundkarte) | Mikrofon |
-| Infrarot und geschaltete Steckdosen über Home Assistant | Lokales Netzwerk |
+| Infrarot, geschaltete Steckdosen, Alben und Favoriten über Home Assistant | Lokales Netzwerk |
 
-Was die App sich merkt, bleibt auf dem Mac:
+Was die App sich merkt, bleibt auf dem Mac; Favoriten, zuletzt gespielte Platten und die Auswahl je Album gehen auch an dein
+eigenes Home Assistant, wenn du mit KAYATO dort abgleichst:
 
 | Was | Wo |
 |---|---|
 | Einstellungen, Profile, Listen | `~/Library/Application Support/KAYATO Blood/settings.json` |
+| Was mit Home Assistant abgeglichen ist und wann | `sync.json` im selben Ordner |
 | Spotify-Client-ID und Anmeldung | `spotify.json` im selben Ordner, nur für dich lesbar |
 | Zugriffstoken für Home Assistant, YouTube-Schlüssel, Discogs-Schlüssel | im Schlüsselbund von macOS, sonst nirgends |
 | Aufnahmen | `~/Music/KAYATO Aufnahmen` |
@@ -156,7 +249,8 @@ Die App hat keinen eigenen Server und sammelt nichts. Sie spricht mit Spotify, T
 Home Assistant, und zwar jeweils nur, wenn du sie benutzt. Für echte Hüllen schickt sie Künstler, Titel und Strichcode eines
 Albums an MusicBrainz und lädt Bilder aus dem Cover Art Archive; sie liegen in `~/Library/Caches/KAYATO Blood`. Das lässt
 sich unter ⚙ → **Hüllen** abschalten. Mit einem Discogs-Schlüssel, den du dort eingibst, gehen Künstler und Titel auch an
-Discogs, wenn etwas fehlt; dessen Bilder werden nicht gespeichert.
+Discogs, wenn etwas fehlt; dessen Bilder werden nicht gespeichert. Zeigst du deine Sammlung, liest die App
+dort auch deren Liste und merkt sich davon nur die Nummern der Veröffentlichungen, die du einem Album zugeordnet hast.
 
 ## Architektur
 

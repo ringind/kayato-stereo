@@ -265,7 +265,7 @@ pub fn help_stock(stock: std.sync.Shared<std.sync.Mutex<Stock>>, desk: std.sync.
             let age = if d.came == 0 { OLD } else if time < d.came { OLD } else { time - d.came }
             if !d.list.is_empty() && (age >= OLD || !d.on || !key) { d.list = []; d.came = 0; d.rev += 1 }
             due = d.on && key && (d.now || (age >= NEW && (time < d.tried || time - d.tried >= RETRY)))
-            if d.on && !key { d.trouble = "A Discogs key is needed for this" }
+            if d.on && !key { d.trouble = "" }
             if due { d.now = false; d.busy = true; d.tried = time; user = d.user.clone() }
         }
         if quit { return }

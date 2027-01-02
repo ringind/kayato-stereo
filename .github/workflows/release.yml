@@ -1,0 +1,40 @@
+# When a person publishes a release, this builds, tests and starts the app on a Mac at GitHub and adds the disk image to it.
+# Run by hand, it only builds and tests.
+name: release
+on:
+  workflow_dispatch:
+  release: { types: [published] }
+permissions: { contents: write }
+env:
+  BLOOD: 0.0.25
+jobs:
+  image:
+    runs-on: macos-26
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - name: Blood
+        run: |
+          curl -fsSL --retry 3 "https://raw.githubusercontent.com/anomalyco/blood/v$BLOOD/tools/install/install.sh" -o "$RUNNER_TEMP/install.sh"
+          sh "$RUNNER_TEMP/install.sh" --version "$BLOOD"
+          echo "$HOME/.blood/bin" >> "$GITHUB_PATH"
+      - run: blood pkg fetch
+      - run: blood test app
+      - run: blood build kayato.main -o build/kayato --release
+      - run: bash tools/bundle.sh release
+      - name: The app in the disk image starts and stays
+        run: |
+          hdiutil attach -nobrowse -mountpoint "$RUNNER_TEMP/image" build/release/*.dmg
+          codesign --verify --deep --strict "$RUNNER_TEMP/image/KAYATO Blood.app"
+          KAYATO_KEEP="$RUNNER_TEMP/keep" "$RUNNER_TEMP/image/KAYATO Blood.app/Contents/MacOS/kayato" & pid=$!
+          sleep 15; kill -0 $pid; kill $pid; wait $pid || true
+          hdiutil detach "$RUNNER_TEMP/image"
+      - run: shasum -a 256 build/release/*.dmg
+      - name: Into the release
+        if: github.event_name == 'release'
+        env: { GH_TOKEN: "${{ github.token }}", TAG: "${{ github.event.release.tag_name }}" }
+        run: |
+          version=$(sed -n 's/^ *version: "\(.*\)"$/\1/p' app/package.blood)
+          test "$TAG" = "v$version"
+          gh release upload "$TAG" build/release/*.dmg -R "$GITHUB_REPOSITORY"

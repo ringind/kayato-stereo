@@ -3,12 +3,14 @@
 **English** · [Deutsch](README.de.md)
 
 A hi-fi stack for the Mac: turntable, equalizer, tuner, CD player, cassette deck, practice player, network player and
-amplifier, drawn like real units and connected like real units. A native macOS app. Version 1.0.0.
+amplifier, drawn like real units and connected like real units. A native macOS app. Version 1.1.0.
 
 **A treat for everybody who misses vinyl: put on not just any copy of an album, but [your own pressing](#put-on-your-pressing), with its
 sleeve, its labels and its sides. And [in its colour, too](#coloured-vinyl-and-picture-discs).**
 
-![Red with black splatter, blue and white marbled, orange in clear, and a picture disc on the PL-333; album and label are made up for this picture](docs/images/coloured-vinyl.webp)
+**New in 1.1.0: [Take the turntable in your hand](#take-the-turntable-in-your-hand). On the whole screen, in 3D, while the record plays.**
+
+![The PL-333 seen from above on the whole screen, its cover open, a red splatter record on it, golden lights behind](docs/images/3d-black-and-gold.webp)
 
 <a href="https://blood-lang.org"><img src="docs/images/blood-icon.svg" alt="Blood" width="56" align="left" hspace="12"></a>
 
@@ -21,10 +23,45 @@ https://github.com/user-attachments/assets/054c372e-cf23-47ab-b56d-1386c6c46225
 
 ![The whole stack](docs/images/stack.webp)
 
+## Take the turntable in your hand
+
+A click on **3D**, and the PL-333 floats on the whole screen. Turn it, tilt it, look under its cover or at its back. The record
+plays on meanwhile, and the light wanders over the grooves.
+
+- **By hand or as a show.** Drag it in any direction, or let it run to the left, to the right or at random about all axes, at
+  1 to 20 turns a minute. Let it go, and it swings out gently.
+- **Cover open, cover shut.** At the press of a key, even in the middle of a turn.
+- **Your background.** Black, one of the four rooms of the collection, the cover of the record that is on, or a picture of your
+  own. Cover and own picture blurred if you like.
+- **Acrylic that mirrors.** What stands behind the turntable also shows in its cover, differently at every angle.
+- **Only the turntable.** The keys come with a click and leave by themselves after five seconds.
+
+<p>
+  <img src="docs/images/3d-own-picture.webp" alt="The turntable tilted to the left, behind its clear cover a picture of one’s own with a guitarist" width="66%">
+  <img src="docs/images/3d-mountains.webp" alt="The turntable floats in front of snowy mountains" width="31.8%">
+</p>
+
+<sub>The three pictures were taken on an iPad with <a href="https://github.com/Nachklang-io/kayato-homeassistant">KAYATO for Home Assistant</a>; it shows the same 3D model.</sub>
+
+Open it with **3D** in the bar, or with a click on the platter and **Whole screen in 3D…**.
+
+| Hand | What happens |
+|---|---|
+| Click beside the keys | shows the keys or sends them away |
+| Drag, two fingers, arrow keys | turn |
+| Rotate / pinch with two fingers | turn about the line of sight / enlarge |
+| `1` to `4` | by hand, to the left, to the right, at random |
+| `+` `-` | faster, slower |
+| `L` or space bar | cover open and shut |
+| `B` | backgrounds |
+| `0`, double click / `Esc` | usual view / end |
+
 ## Coloured vinyl and picture discs
 
 Did yours come in translucent red? With splatter, marbled, half and half? Then that is how it turns on the platter, in 3D,
 with light running over the grooves.
+
+![Red with black splatter, blue and white marbled, orange in clear, and a picture disc on the PL-333; album and label are made up for this picture](docs/images/coloured-vinyl.webp)
 
 - **The colour of your pressing.** Choose the pressing that you own, and the record takes the colour and pattern that the
   catalogue describes for it. Clear and translucent vinyl lets the platter shine through.
@@ -62,6 +99,58 @@ The pictures come from [MusicBrainz](https://musicbrainz.org) and the [Cover Art
 with a free key of your own also from [Discogs](https://www.discogs.com). Is your pressing missing? Add it there, and it can
 turn on your platter.
 
+## Leaf through your whole collection
+
+**COVERS** beside the arm opens a window with your sleeves: what you played lately, your favorites and, with a Discogs key,
+**My records**: the vinyl and the CDs of your own Discogs collection.
+
+- **Three views.** A crate to flip through, a carousel, and an album flow in which the sleeve in front turns over to its
+  titles. A double click beside the sleeves goes on to the next one.
+- **Four rooms.** Black and gold, record shop, walnut, light acrylic. In the walnut room the crate is a shelf with the spines
+  to you.
+- **What you see is what goes on.** Double-click a sleeve and its record goes onto the platter. A record from your collection lies on the platter in exactly your pressing: its colour,
+  its labels, its sides. The app finds the album at Spotify by artist and title. If it is not sure, it asks once and
+  remembers. What Spotify does not have stays in the row to look at.
+- **Quickly found.** Order by artist, title, year or date added, search, or run along the letters.
+- **Down to the small print.** On the whole screen you swipe through all pictures of a pressing. For those from the Cover Art
+  Archive the scan as it was uploaded is loaded: pinch, turn the wheel or double-click, and read who played the bass.
+- **Your label on the record.** A click on the platter, **Choose the picture on the label…**: take any photo of the labels
+  that the archives have of this pressing, for each side, or the front or back of the sleeve. It lies in the middle or
+  covers the whole record, like a picture disc. The choice is remembered.
+- **Every scan there is.** The **i** button tells how many pixels the original has and who shows it. If the front or the
+  back was scanned several times, or Discogs and Spotify have it too, swipe up and down through the versions.
+
+| Hand | In the window | On the whole screen |
+|---|---|---|
+| `←` `→`, drag or two fingers sideways | leaf through | next picture |
+| `↑` `↓`, drag or two fingers up and down | leaf through | next version of the same picture |
+| `I`, click on **i** | | size of the original in pixels, source, version |
+| Return, double click on a sleeve | put it on | |
+| Space, click on the front one | turn it over | |
+| `V`, double click beside the sleeves | next view | double click: enlarge |
+| `D` / `F` | next design / whole screen | |
+| `+` `-` `0`, pinch, wheel | | enlarge, reduce, show all |
+
+**My records** needs a [free key](#put-on-your-pressing) (⚙ → **Covers**) and the switch **Show my collection under
+COVERS** there. The app only reads the list, anew every five hours, and does not store it.
+
+### In step with Home Assistant
+
+If [KAYATO for Home Assistant](https://github.com/Nachklang-io/kayato-homeassistant) 0.16.0 or newer runs in your home, both
+know the same records:
+
+- **Its albums are here, too.** COVERS gets a list **Home Assistant** with the albums of the library there. They play through
+  Spotify; what has no number there is looked for by artist and title.
+- **The same favorites everywhere**, in the same order, and the records played lately, wherever you put them on.
+- **Chosen once.** Pressing, colour of the vinyl and the pictures on the labels go with the album. Coloured vinyl has the same
+  pattern everywhere.
+- **Play along.** With the switch **Play along when Home Assistant plays** the turntable shows the record that plays there, at
+  the same place, and steers it. It sounds from the speakers there only, and your own record comes back afterwards.
+
+The newest change wins. Without a connection everything works as before, and the changes follow later. What is on the
+platter is shared only while you play along; your choices for the CD player stay on the Mac. It needs the address and the access token under ⚙ → **IR
+control**; **Share with KAYATO there** switches it off.
+
 ## Highlights
 
 - **A turntable in 3D.** Modelled down to the arm bearing, lit on the graphics card, moved at every screen refresh. Open
@@ -74,18 +163,18 @@ turn on your platter.
 - **Practising with A-B loops.** Pitch and tempo apart from each other, for Spotify, your own files and YouTube.
 - **Your favorites.** Albums, playlists and songs for turntable and CD player, in your own order or by the alphabet.
 - **Records leaning at the wall.** The last ten covers stand beside the stack, true to scale, ready to be put on again.
-  COVERS beside the arm puts them away.
+  A switch under ⚙ → **Covers** puts them away; [COVERS](#leaf-through-your-whole-collection) beside the arm shows many more.
 - **It steers real hi-fi units.** Infrared and switched sockets through Home Assistant.
 - **One native program.** No server of its own, no data collection. The stack stands on the desktop without a window frame, sharp at every size.
 
-[Coloured vinyl](#coloured-vinyl-and-picture-discs) · [Your pressing](#put-on-your-pressing) · [Highlights](#highlights) · [Units](#units) · [Installing](#installing) · [Permissions](#permissions) · [Architecture](#architecture) ·
+[3D mode](#take-the-turntable-in-your-hand) · [Coloured vinyl](#coloured-vinyl-and-picture-discs) · [Your pressing](#put-on-your-pressing) · [Your collection](#leaf-through-your-whole-collection) · [Highlights](#highlights) · [Units](#units) · [Installing](#installing) · [Permissions](#permissions) · [Architecture](#architecture) ·
 [Error handling](#error-handling) · [FAQ](#faq) · [Developing](#developing)
 
 ## Units
 
 | Unit | What it does |
 |---|---|
-| **PL-333** turntable | 3D model on the graphics card. Records from Spotify or from your own files; the arm can be led by hand and catches at the beginning of a title |
+| **PL-333** turntable | 3D model on the graphics card. Records from Spotify or from your own files, whole albums with the titles and the cover from their tags; the arm can be led by hand and catches at the beginning of a title |
 | **GR-777** equalizer | Ten bands per channel, five memories, double spectrum display; can steer a real unit by infrared |
 | **F-550RDS** tuner | Internet radio from the TuneIn directory, 36 station places |
 | **PD-7700** CD player | CDs from Spotify or your own files, programme, EDIT for cassettes, RESERVE; can steer a real unit by infrared |
@@ -114,7 +203,7 @@ after a restart; nothing starts by itself.
 
 You need a Mac with Apple silicon and macOS 15 or later.
 
-1. Download `KAYATO-Blood-1.0.0.dmg` from [Releases](../../releases), open it and drag **KAYATO Blood** onto **Applications**.
+1. Download `KAYATO-Blood-1.1.0.dmg` from [Releases](../../releases), open it and drag **KAYATO Blood** onto **Applications**.
 2. The app is signed ad hoc and **not notarised by Apple**. On the first start macOS says that it cannot check the app.
    Choose **Done**, open **System Settings → Privacy & Security**, click **Open Anyway** next to the message about
    KAYATO Blood and confirm. This is needed once per version.
@@ -136,13 +225,15 @@ macOS asks the first time a function needs one. Everything else works without.
 |---|---|
 | Mac sound through the amplifier (Spotify with equalizer, effects, recording) | Screen & System Audio Recording → "System Audio Recording Only" |
 | AUX on the A-676 (sound card input) | Microphone |
-| Infrared and switched sockets through Home Assistant | Local Network |
+| Infrared, switched sockets, albums and favorites through Home Assistant | Local Network |
 
-What the app keeps stays on the Mac:
+What the app keeps stays on the Mac; favorites, records played lately and choices for albums also go to your own Home
+Assistant when you share them with KAYATO there:
 
 | What | Where |
 |---|---|
 | Settings, profiles, lists | `~/Library/Application Support/KAYATO Blood/settings.json` |
+| What was shared with Home Assistant, and when | `sync.json` in the same folder |
 | Spotify client ID and sign-in | `spotify.json` in the same folder, readable for you only |
 | Home Assistant access token, YouTube key, Discogs key | the macOS keychain, nowhere else |
 | Recordings | `~/Music/KAYATO Aufnahmen` |
@@ -151,7 +242,8 @@ The app has no server of its own and collects nothing. It talks to Spotify, Tune
 Home Assistant, each only when you use it. For real sleeves it sends artist, title and barcode of an album to MusicBrainz
 and fetches pictures from the Cover Art Archive; they are kept in `~/Library/Caches/KAYATO Blood`. You can switch that
 off under ⚙ → **Covers**. If you enter a Discogs key there, artist and title also go to Discogs when something is missing;
-its pictures are not stored.
+its pictures are not stored. If you show your collection, the app also reads its list there and keeps nothing of it but the
+numbers of the releases that you matched with an album.
 
 ## Architecture
 

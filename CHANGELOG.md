@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.1.0 – unreleased
+## 1.1.0 – 2027-01-02
 
 - **COVERS** opens a window with all sleeves: what was played lately (up to 80), the favorites, and **My records**, the vinyl and CDs of your own Discogs collection. That needs a Discogs key and the switch **Show my collection under COVERS** (⚙ → **Covers**). The list is only read, anew every five hours, and not stored
 - Three views: a crate to flip through, a carousel, and an album flow in which the front sleeve turns over to its titles. Four designs with photorealistic rooms: black and gold, record shop, walnut (a shelf) and light acrylic. View, design, list and order are remembered
