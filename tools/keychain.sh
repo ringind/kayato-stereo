@@ -5,8 +5,9 @@ set -euo pipefail
 [ -n "${DEVELOPER_ID_P12:-}" ] || { echo "::notice::No Developer ID certificate: this build is signed ad hoc and not notarized"; exit 0; }
 for v in DEVELOPER_ID_PASSWORD ASC_KEY ASC_KEY_ID ASC_ISSUER_ID; do [ -n "${!v:-}" ] || { echo "::error::The secret $v is missing"; exit 1; }; done
 umask 077
+DEVELOPER_ID_PASSWORD=$(printf %s "$DEVELOPER_ID_PASSWORD" | tr -d '[:space:]')
 chain="$RUNNER_TEMP/sign.keychain-db"; pass=$(openssl rand -hex 24)
-printf %s "$DEVELOPER_ID_P12" | openssl base64 -d -A > "$RUNNER_TEMP/sign.p12"
+printf %s "$DEVELOPER_ID_P12" | tr -d '[:space:]' | openssl base64 -d -A > "$RUNNER_TEMP/sign.p12"
 security create-keychain -p "$pass" "$chain"
 security set-keychain-settings -lut 7200 "$chain"
 security unlock-keychain -p "$pass" "$chain"

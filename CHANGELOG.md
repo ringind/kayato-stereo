@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.2 – 2027-01-02
+
+- The app is signed with a Developer ID and notarised by Apple. It opens without the way through **Open Anyway**
+- Because the signature is a new one, macOS asks for the permissions once more after the update
+
 ## 1.1.1 – 2027-01-02
 
 - **COVERS** shows the pictures of your own files, too. In 1.1.0 they stood there as plain sleeves with their names

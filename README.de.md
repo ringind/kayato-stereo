@@ -3,7 +3,7 @@
 [English](README.md) · **Deutsch**
 
 Eine Stereoanlage für den Mac: Plattenspieler, Equalizer, Tuner, CD-Player, Kassettendeck, Übungsplayer, Netzwerkplayer
-und Verstärker, gezeichnet wie echte Geräte und verkabelt wie echte Geräte. Eine native macOS-App. Version 1.1.1.
+und Verstärker, gezeichnet wie echte Geräte und verkabelt wie echte Geräte. Eine native macOS-App. Version 1.1.2.
 
 **Ein Leckerbissen für alle Vinylnostalgiker: Leg nicht irgendein Exemplar auf, sondern [deine eigene Pressung](#leg-deine-pressung-auf), mit ihrer
 Hülle, ihren Mittelbildern und ihren Seiten. Und [auch in ihrer Farbe](#farbiges-vinyl-und-picture-discs).**
@@ -243,10 +243,10 @@ wieder auflegen. Platte, CD und Kassette liegen nach einem Neustart wieder in ih
 
 Nötig ist ein Mac mit Apple-Chip und macOS 15 oder neuer.
 
-1. `KAYATO-Blood-1.1.1.dmg` unter [Releases](../../releases) laden, öffnen und **KAYATO Blood** auf **Applications** ziehen.
-2. Die App ist ad hoc signiert und **nicht von Apple beglaubigt**. Beim ersten Start meldet macOS, dass es die App nicht
-   prüfen kann. **Fertig** wählen, **Systemeinstellungen → Datenschutz & Sicherheit** öffnen, neben dem Hinweis zu
-   KAYATO Blood auf **Dennoch öffnen** klicken und bestätigen. Das ist einmal je Version nötig.
+1. `KAYATO-Blood-1.1.2.dmg` unter [Releases](../../releases) laden, öffnen und **KAYATO Blood** auf **Applications** ziehen.
+2. Die App ist signiert und **von Apple beglaubigt** (notarisiert). Beim ersten Start fragt macOS, ob du eine App aus dem
+   Internet öffnen möchtest: **Öffnen** wählen.
+3. Du kommst von 1.1.1 oder älter? Die waren anders signiert, deshalb fragt macOS noch einmal nach den Freigaben.
 
 Wer einer Datei aus dem Netz nicht trauen möchte, [baut die App selbst](#entwickeln).
 
@@ -331,7 +331,7 @@ das Fenster gerade beschäftigt ist.
 | `app/host/mac` | die dünne Schicht in Objective-C für alles, was Blood nicht erreicht: Tonausgabe und -eingang, Dekodieren, HTTPS, Schlüsselbund, Fenster, Metal |
 | `app/host/linux` | Platzhalter, damit Tests und Bilder unter Linux laufen |
 | `tools` | App-Paket und Disk-Image, Schriften-Generator, Prüfungen für Shader, Grafikkarte und die Verbindung zu Home Assistant |
-| `.github/workflows` | bauen und testen auf einem Mac bei GitHub und hängen das Disk-Image an ein veröffentlichtes Release |
+| `.github/workflows` | bauen und testen auf einem Mac bei GitHub, lassen die App von Apple beglaubigen und hängen das Disk-Image an ein veröffentlichtes Release |
 
 ## Fehlerbehandlung
 
@@ -417,7 +417,8 @@ open "build/KAYATO Blood.app"
 ```
 
 `tools/bundle.sh` macht die App mit der Kennung `local.kayato.stereo.blood`, an die macOS die Freigaben knüpft; deshalb
-die App starten, nicht das nackte Programm. `tools/bundle.sh release` signiert sie ad hoc und macht das Disk-Image.
+die App starten, nicht das nackte Programm. `tools/bundle.sh release` macht das Disk-Image, ad hoc
+signiert. Bei GitHub werden die Releases mit einer Developer ID signiert und von Apple beglaubigt (`.github/workflows/release.yml`).
 
 Bilder ohne Bildschirm: `KAYATO_TALL=1 KAYATO_ASSETS=$PWD/app/assets build/kayato --headless-render out.png --frames 30`.
 `KAYATO_TALL=1` lässt die gemerkten Einstellungen weg; `KAYATO_ZOOM`, `KAYATO_LANG`, `KAYATO_MENU` und `KAYATO_SHOW`
