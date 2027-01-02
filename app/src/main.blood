@@ -447,6 +447,7 @@ pub fn main() -> u8 {
                 if n < 9 { s.wall.push(wall.Sleeve { name: c[0].clone(), artist: c[1].clone(), cover: pic.clone(), kind: "files", files: [pic.clone()], ..wall.Sleeve.new(if n == 2 || n == 5 { .Disc } else if n == 3 { .Tape } else { .Album }) }) }
                 n += 1
             }
+            s.shelf.records_rev += 1; s.tt.print = false
             s.shelf_renew()
             s.shelf.front = std.num.parse_u64(std.sys.Env.var("KAYATO_AT") ?? "0") catch { _ => 0 }
             let w = s.wall[std.num.parse_u64(std.sys.Env.var("KAYATO_ON") ?? "0") catch { _ => 0 }].clone()
